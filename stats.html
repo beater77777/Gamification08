@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beater Levels</title>
+<style>
+body{font-family:system-ui;background:#0f1115;color:white;text-align:center;padding:20px;margin:0}
+canvas{background:#171a21;border-radius:20px;padding:10px}
+a{color:#8b5cf6;text-decoration:none}
+</style>
+</head>
+<body>
+<button id="settingsBtn" style="position:fixed;top:10px;left:10px;z-index:999;">⚙️</button>
+
+<div id="settingsModal" style="display:none;position:fixed;top:20%;left:50%;transform:translateX(-50%);
+background:#222;color:#fff;padding:20px;border-radius:10px;z-index:1000;">
+<h3>Settings</h3>
+<button onclick="localStorage.clear();location.reload()">Reset Progress</button><br><br>
+<button onclick="toggleLang()">RU / EN</button><br><br>
+<button onclick="closeSettings()">Close</button>
+</div>
+
+
+<h2>XP Statistics</h2>
+<canvas id="chart" width="360" height="220"></canvas>
+<br><br>
+<a href="index.html">Back</a>
+
+<script>
+let data=JSON.parse(localStorage.getItem("levelsDataV4"))||{days:{}};
+let ctx=document.getElementById("chart").getContext("2d");
+
+let labels=Object.keys(data.days);
+let values=Object.values(data.days);
+
+function draw(){
+ctx.clearRect(0,0,360,220);
+let max=Math.max(...values,5);
+let step=300/(labels.length||1);
+
+values.forEach((v,i)=>{
+let h=(v/max)*160;
+ctx.fillStyle="#8b5cf6";
+ctx.fillRect(30+i*step,200-h,22,h);
+ctx.fillStyle="white";
+ctx.fillText(v,30+i*step,190-h);
+});
+}
+draw();
+</script>
+
+</body>
+</html>
+
+<div id="levelUpContainer" style="position:fixed;top:40%;left:50%;transform:translate(-50%,-50%);pointer-events:none;"></div>
